@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SineFlix | Dev Film &amp; Dizi Arşivi, Akıllı Öneri ve Puanlama</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="container header-flex">
+      <div class="brand-group">
+        <a href="index.html" id="brand-logo">SINEFLIX</a>
+        <nav aria-label="Ana navigasyon">
+          <ul class="nav-list">
+            <li><a href="index.html" class="active">Ana Sayfa</a></li>
+            <li><a href="katalog.html">Arşiv &amp; Akıllı Öneri</a></li>
+            <li><a href="izleme-listem.html">Listem, Puanlama &amp; Süre</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <span id="nav-archive-badge" class="pill-badge-dark">Ortak Arşiv: 0</span>
+        <span id="nav-watchlist-badge" class="pill-badge">Listem: 0</span>
+        <button type="button" id="theme-toggle-btn" class="btn btn-ghost">Tema Değiştir</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="netflix-hero">
+      <img src="./images/hero-backdrop.svg" alt="SineFlix sinematik vitrin arka planı" class="hero-bg-img" />
+      <div class="hero-gradient-overlay"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="hero-tags">
+            <span class="n-badge">ORTAK ARŞİV + ÖNERİ MOTORU</span>
+            <span class="hero-meta">115+ Hazır Yapım • Kullanıcı Katkılı Ortak Havuz</span>
+          </div>
+          <h1>Türünü, Yapım Yılını ve Süreni Seç — Sana En Uygun Film &amp; Diziyi Önerelim</h1>
+          <p>
+            Yüzlerce popüler film ve dizi hazır yüklü gelir. Kullanıcıların eklediği yeni yapımlar da
+            doğrudan <strong>Ortak Arşiv Havuzuna</strong> kaydolur ve öneri arayan herkese önerilir!
+          </p>
+          <div class="hero-buttons">
+            <a href="katalog.html" class="btn btn-netflix">▶ Arşive Git &amp; Öneri Al</a>
+            <a href="izleme-listem.html" class="btn btn-glass">★ Listem &amp; Dizi Puanlama</a>
+          </div>
+          <p id="home-summary-text" class="hero-status-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section-block">
+        <div class="row-header">
+          <h2>Bugün En Çok Önerilenler &amp; Son Eklenenler</h2>
+          <a href="katalog.html" class="see-all-link">Tüm Arşivi &amp; Öneri Sihirbazını Aç →</a>
+        </div>
+        <div id="fetch-status" class="status-box" role="status" aria-live="polite"></div>
+        <div id="featured-grid" class="poster-grid"></div>
+      </section>
+
+      <section class="section-block">
+        <div class="row-header">
+          <h2>Canlı Ortak Arşiv ve İzleme İstatistiklerin</h2>
+          <a href="izleme-listem.html" class="see-all-link">Detaylı Panel →</a>
+        </div>
+        <div class="dashboard-strip">
+          <article class="metric-card">
+            <span class="metric-label">Ortak Arşiv Havuzu</span>
+            <strong id="home-stat-archive" class="metric-value">0 Yapım</strong>
+            <span id="home-stat-community" class="metric-sub">Hazır + kullanıcı katkıları</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Kalan İzleme Süresi</span>
+            <strong id="home-stat-duration" class="metric-value">0 sa 0 dk</strong>
+            <span class="metric-sub">İzlenecek yapımlar toplamı</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Tamamlanma Oranı</span>
+            <strong id="home-stat-progress" class="metric-value">%0</strong>
+            <div class="progress-track">
+              <div id="home-progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-flex">
+      <p>SINEFLIX • Ortak Film &amp; Dizi Arşivi ve Akıllı Öneri Platformu</p>
+      <p id="footer-year"></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

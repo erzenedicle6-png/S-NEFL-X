@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="SINEFLIX MEGA ARŞİV & ÖNERİ afis gorseli">
+  <defs>
+    <linearGradient id="bg_hero-backdrop.svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141414"/>
+      <stop offset="55%" stop-color="#7f1d1d"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <radialGradient id="rad_hero-backdrop.svg" cx="78%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="#E50914" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#bg_hero-backdrop.svg)"/>
+  <rect width="1200" height="520" fill="url(#rad_hero-backdrop.svg)"/>
+  <g opacity="0.2" stroke="#ffffff" stroke-width="1.5" fill="none">
+    <circle cx="936" cy="145" r="109"/>
+    <circle cx="936" cy="145" r="171"/>
+    <line x1="0" y1="426" x2="1200" y2="426"/>
+  </g>
+  <rect x="84" y="62" width="54" height="6" rx="3" fill="#E50914"/>
+  <text x="84" y="104" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" letter-spacing="3" fill="#E50914">SINEFLIX KATALOG</text>
+  <text x="84" y="332" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="900" letter-spacing="1" fill="#FFFFFF">SINEFLIX MEGA ARŞİV & ÖNERİ</text>
+  <text x="84" y="379" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" letter-spacing="2" fill="#D1D5DB">125+ FİLM & DİZİ • ORTAK TOPLULUK ARŞİVİ • AKILLI ÖNERİ</text>
+</svg>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SineFlix | Dev Film &amp; Dizi Arşivi ve Akıllı Öneri</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="catalog">
+  <header class="site-header">
+    <div class="container header-flex">
+      <div class="brand-group">
+        <a href="index.html" id="brand-logo">SINEFLIX</a>
+        <nav aria-label="Ana navigasyon">
+          <ul class="nav-list">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="katalog.html" class="active">Arşiv &amp; Akıllı Öneri</a></li>
+            <li><a href="izleme-listem.html">Listem, Puanlama &amp; Süre</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <span id="nav-archive-badge" class="pill-badge-dark">Ortak Arşiv: 0</span>
+        <span id="nav-watchlist-badge" class="pill-badge">Listem: 0</span>
+        <button type="button" id="theme-toggle-btn" class="btn btn-ghost">Tema Değiştir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-top-space">
+    <!-- Akilli Oneri Motoru -->
+    <section class="section-block glass-panel recommend-box">
+      <div class="row-header">
+        <div>
+          <span class="n-badge">AKILLI ÖNERİ SİHİRBAZI</span>
+          <h1 class="section-title-lg">Kriterlerini Seç, Ortak Arşivden Sana En Uygun Yapımı Önerelim</h1>
+          <p class="muted-text">Öneri motoru hem hazır dev arşivi hem de kullanıcıların eklediği tüm film ve dizileri tarar.</p>
+        </div>
+        <button type="button" id="random-pick-btn" class="btn btn-ghost">🎲 Rastgele Sürpriz Öner</button>
+      </div>
+
+      <form id="recommend-form" class="filter-bar no-margin" novalidate>
+        <div class="filter-item">
+          <label for="rec-type">Format (Film / Dizi)</label>
+          <select id="rec-type" name="recType">
+            <option value="all">Fark Etmez (Tümü)</option>
+            <option value="Film">Film</option>
+            <option value="Dizi">Dizi</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="rec-category">Kategori / Tür</label>
+          <select id="rec-category" name="recCategory">
+            <option value="all">Tüm Türler</option>
+            <option value="Bilim Kurgu">Bilim Kurgu</option>
+            <option value="Fantastik">Fantastik</option>
+            <option value="Gizem">Gizem &amp; Suç</option>
+            <option value="Gerilim">Gerilim &amp; Korku</option>
+            <option value="Dram">Dram</option>
+            <option value="Macera">Aksiyon &amp; Macera</option>
+            <option value="Animasyon">Animasyon &amp; Anime</option>
+            <option value="Romantik">Romantik &amp; Komedi</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="rec-year">Yapım Yılı Aralığı</label>
+          <select id="rec-year" name="recYear">
+            <option value="all">Tüm Yıllar</option>
+            <option value="2020plus">2020 ve Sonrası (Yeni)</option>
+            <option value="2010to2019">2010 - 2019 Arası</option>
+            <option value="2000to2009">2000 - 2009 Arası</option>
+            <option value="classic">2000 Öncesi (Klasikler)</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="rec-max-duration">Maksimum Toplam Süre</label>
+          <select id="rec-max-duration" name="recMaxDuration">
+            <option value="all">Süre Sınırı Yok</option>
+            <option value="130">En Fazla 130 dk (2 Saat Civarı)</option>
+            <option value="185">En Fazla 185 dk (Tek Film)</option>
+            <option value="600">En Fazla 600 dk (Mini Dizi / 10 Saat)</option>
+            <option value="2000">En Fazla 2000 dk (Orta Maraton)</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <button type="submit" class="btn btn-netflix full-width">✨ Bana Öner</button>
+        </div>
+      </form>
+
+      <div id="recommend-result-area" class="recommend-results"></div>
+    </section>
+
+    <!-- Ortak Arsive Yeni Yapim Ekleme Formu -->
+    <section class="section-block glass-panel">
+      <div class="row-header">
+        <div>
+          <h2>+ Ortak Öneri Arşivine Film veya Dizi Ekle</h2>
+          <p class="muted-text">
+            Eklediğin yapım hem senin listene kaydedilir hem de <strong>Ortak Öneri Havuzuna</strong> eklenir;
+            böylece diğer kullanıcılar öneri aradığında bu yapım da öneri listesinde çıkar!
+          </p>
+        </div>
+        <button type="button" id="export-archive-btn" class="btn btn-ghost btn-sm">⬇ Güncel Arşivi İndir (JSON)</button>
+      </div>
+
+      <form id="archive-add-form" novalidate>
+        <div class="form-row-multi">
+          <div class="form-group">
+            <label for="add-title">Film / Dizi Adı</label>
+            <input type="text" id="add-title" name="addTitle" placeholder="Örn: Küçük Kıyamet veya Leyla ile Mecnun" maxlength="60" required />
+          </div>
+
+          <div class="form-group">
+            <label for="add-type">Format</label>
+            <select id="add-type" name="addType">
+              <option value="Film">Film</option>
+              <option value="Dizi">Dizi</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="add-category">Tür / Kategori</label>
+            <select id="add-category" name="addCategory">
+              <option value="Bilim Kurgu">Bilim Kurgu</option>
+              <option value="Fantastik">Fantastik</option>
+              <option value="Gizem">Gizem</option>
+              <option value="Gerilim">Gerilim</option>
+              <option value="Dram">Dram</option>
+              <option value="Macera">Macera</option>
+              <option value="Animasyon">Animasyon</option>
+              <option value="Romantik">Romantik</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="add-year">Yapım Yılı</label>
+            <input type="number" id="add-year" name="addYear" min="1950" max="2030" value="2024" required />
+          </div>
+
+          <div class="form-group">
+            <label for="add-episodes">Bölüm Sayısı</label>
+            <input type="number" id="add-episodes" name="addEpisodes" min="1" max="1000" value="1" required />
+          </div>
+
+          <div class="form-group">
+            <label for="add-minutes">Bölüm Süresi (dk)</label>
+            <input type="number" id="add-minutes" name="addMinutes" min="5" max="400" placeholder="120" required />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-netflix">Ortak Arşive ve Listeme Ekle</button>
+          <p id="archive-form-feedback" class="feedback-msg" role="alert"></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tam Film & Dizi Arsivi -->
+    <section class="section-block">
+      <div class="row-header">
+        <div>
+          <h2>Tüm Film &amp; Dizi Arşivi (Ortak Havuz)</h2>
+          <p id="archive-count-subtitle" class="muted-text">Arşiv yükleniyor...</p>
+        </div>
+      </div>
+
+      <div class="filter-bar glass-panel">
+        <div class="filter-item">
+          <label for="search-input">Arşivde Ara</label>
+          <input type="text" id="search-input" placeholder="İsim, konu veya tür yaz..." />
+        </div>
+
+        <div class="filter-item">
+          <label for="type-filter">Format</label>
+          <select id="type-filter">
+            <option value="all">Tümü (Film &amp; Dizi)</option>
+            <option value="Film">Sadece Filmler</option>
+            <option value="Dizi">Sadece Diziler</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="category-filter">Tür</label>
+          <select id="category-filter">
+            <option value="all">Tüm Türler</option>
+            <option value="Bilim Kurgu">Bilim Kurgu</option>
+            <option value="Fantastik">Fantastik</option>
+            <option value="Gizem">Gizem</option>
+            <option value="Gerilim">Gerilim</option>
+            <option value="Dram">Dram</option>
+            <option value="Macera">Macera</option>
+            <option value="Animasyon">Animasyon</option>
+            <option value="Romantik">Romantik</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="source-filter">Kaynak</label>
+          <select id="source-filter">
+            <option value="all">Tümü (Sistem + Kullanıcılar)</option>
+            <option value="community">Kullanıcıların Ekledikleri</option>
+            <option value="system">Hazır Sistem Arşivi</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="year-filter">Yapım Yılı</label>
+          <select id="year-filter">
+            <option value="all">Tüm Yıllar</option>
+            <option value="2020plus">2020+</option>
+            <option value="2010to2019">2010 - 2019</option>
+            <option value="2000to2009">2000 - 2009</option>
+            <option value="classic">2000 Öncesi</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="fetch-status" class="status-box" role="status" aria-live="polite"></div>
+      <div id="catalog-feedback" class="toast-banner" role="status"></div>
+      <div id="catalog-grid" class="poster-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-flex">
+      <p>SINEFLIX • Ortak Film &amp; Dizi Arşivi ve Öneri Motoru</p>
+      <p id="footer-year"></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

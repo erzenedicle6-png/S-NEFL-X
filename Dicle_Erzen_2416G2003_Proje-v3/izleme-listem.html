@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SineFlix | İzleme Listem, Dizi Puanlama ve Süre Hesaplayıcı</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="watchlist">
+  <header class="site-header">
+    <div class="container header-flex">
+      <div class="brand-group">
+        <a href="index.html" id="brand-logo">SINEFLIX</a>
+        <nav aria-label="Ana navigasyon">
+          <ul class="nav-list">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="katalog.html">Arşiv &amp; Akıllı Öneri</a></li>
+            <li><a href="izleme-listem.html" class="active">Listem, Puanlama &amp; Süre</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <span id="nav-archive-badge" class="pill-badge-dark">Ortak Arşiv: 0</span>
+        <span id="nav-watchlist-badge" class="pill-badge">Listem: 0</span>
+        <button type="button" id="theme-toggle-btn" class="btn btn-ghost">Tema Değiştir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-top-space">
+    <section class="section-block">
+      <div class="page-banner">
+        <span class="n-badge">İZLEME TAKİBİ &amp; PUANLAMA</span>
+        <h1>İzleme Listem, Beğeni Durumu ve Dizi Puanlama</h1>
+        <p>İzlediğin yapımları işaretle, <strong>Beğendim / Beğenmedim</strong> seç ve dizilere özel <strong>1–10 puan</strong> ver.</p>
+      </div>
+
+      <div class="dashboard-strip">
+        <article class="metric-card">
+          <span class="metric-label">Listedeki Yapım</span>
+          <strong id="stat-total-count" class="metric-value">0</strong>
+          <span id="stat-liked-summary" class="metric-sub">0 Beğenildi • 0 Beğenilmedi</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Kalan Toplam Süre</span>
+          <strong id="stat-remaining-time" class="metric-value">0 sa 0 dk</strong>
+          <span id="stat-remaining-minutes" class="metric-sub">0 dakika</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Tamamlanma Oranı</span>
+          <strong id="stat-completion-rate" class="metric-value">%0</strong>
+          <div class="progress-track">
+            <div id="watchlist-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid-2 section-block">
+      <article class="glass-panel">
+        <h2>+ Yeni Yapım Ekle (Ortak Öneri Havuzuna &amp; Listene)</h2>
+        <form id="custom-media-form" novalidate>
+          <div class="form-group">
+            <label for="media-title">Film / Dizi Adı</label>
+            <input type="text" id="media-title" name="mediaTitle" placeholder="Örn: Ezel veya Behzat Ç." maxlength="60" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="media-type">Tür (Film / Dizi)</label>
+              <select id="media-type" name="mediaType">
+                <option value="Film">Film</option>
+                <option value="Dizi">Dizi</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="media-category">Kategori</label>
+              <select id="media-category" name="mediaCategory">
+                <option value="Bilim Kurgu">Bilim Kurgu</option>
+                <option value="Fantastik">Fantastik</option>
+                <option value="Gizem">Gizem</option>
+                <option value="Gerilim">Gerilim</option>
+                <option value="Dram">Dram</option>
+                <option value="Macera">Macera</option>
+                <option value="Animasyon">Animasyon</option>
+                <option value="Romantik">Romantik</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group">
+              <label for="media-year">Yapım Yılı</label>
+              <input type="number" id="media-year" name="mediaYear" min="1950" max="2030" value="2023" required />
+            </div>
+
+            <div class="form-group">
+              <label for="media-episodes">Bölüm Sayısı</label>
+              <input type="number" id="media-episodes" name="mediaEpisodes" min="1" max="1000" value="1" required />
+            </div>
+
+            <div class="form-group">
+              <label for="media-minutes">Bölüm Süresi (dk)</label>
+              <input type="number" id="media-minutes" name="mediaMinutes" min="5" max="400" placeholder="115" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-netflix">Ortak Arşive &amp; Listeme Kaydet</button>
+          <p id="custom-form-feedback" class="feedback-msg" role="alert"></p>
+        </form>
+      </article>
+
+      <article class="glass-panel">
+        <h2>⏱ Günlük İzleme Planı &amp; Süre Dağılımı</h2>
+        <p class="muted-text">Günde kaç dakika ayırabileceğini yaz, kalan listeni kaç günde bitireceğini hesaplayalım.</p>
+
+        <div class="form-group">
+          <label for="daily-minutes-input">Günlük Ayırabileceğin Süre (Dakika)</label>
+          <input type="number" id="daily-minutes-input" min="15" max="600" value="90" />
+        </div>
+
+        <div id="daily-plan-result" class="plan-callout">Hesaplanıyor...</div>
+
+        <div class="bar-visual-box">
+          <div class="bar-labels">
+            <span>Film Süresi</span>
+            <span>Dizi Süresi</span>
+          </div>
+          <div class="split-bar">
+            <div id="film-share-bar" class="split-film" style="width: 50%">Film %50</div>
+            <div id="series-share-bar" class="split-series" style="width: 50%">Dizi %50</div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="clear-watched-btn" class="btn btn-ghost">İzlenenleri Listeden Temizle</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-block glass-panel">
+      <div class="table-header-row">
+        <h2>Kayıtlı İzleme Listesi, Beğeni ve Dizi Puanlama Tablosu</h2>
+        <div class="filter-inline">
+          <label for="watchlist-status-filter">Filtrele:</label>
+          <select id="watchlist-status-filter">
+            <option value="all">Tümü</option>
+            <option value="unwatched">İzlenecekler</option>
+            <option value="watched">İzlenenler</option>
+            <option value="liked">Beğendiklerim</option>
+            <option value="disliked">Beğenmediklerim</option>
+            <option value="series">Sadece Diziler</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Yapım &amp; Yıl</th>
+              <th>Tür / Kategori</th>
+              <th>Toplam Süre</th>
+              <th>İzleme Durumu</th>
+              <th>Beğeni</th>
+              <th>Dizi Puanı (1-10)</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="watchlist-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-flex">
+      <p>SINEFLIX • İzleme Listem, Dizi Puanlama ve Süre Hesaplayıcı</p>
+      <p id="footer-year"></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

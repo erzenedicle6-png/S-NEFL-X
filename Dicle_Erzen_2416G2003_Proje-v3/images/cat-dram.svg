@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" role="img" aria-label="DRAM afis gorseli">
+  <defs>
+    <linearGradient id="bg_cat-dram.svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17120b"/>
+      <stop offset="55%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <radialGradient id="rad_cat-dram.svg" cx="78%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="520" fill="url(#bg_cat-dram.svg)"/>
+  <rect width="400" height="520" fill="url(#rad_cat-dram.svg)"/>
+  <g opacity="0.2" stroke="#ffffff" stroke-width="1.5" fill="none">
+    <circle cx="312" cy="145" r="84"/>
+    <circle cx="312" cy="145" r="132"/>
+    <line x1="0" y1="426" x2="400" y2="426"/>
+  </g>
+  <rect x="28" y="62" width="54" height="6" rx="3" fill="#E50914"/>
+  <text x="28" y="104" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" letter-spacing="3" fill="#E50914">SINEFLIX KATALOG</text>
+  <text x="28" y="332" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="900" letter-spacing="1" fill="#FFFFFF">DRAM</text>
+  <text x="28" y="379" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" letter-spacing="2" fill="#D1D5DB">DUYGU • İNSAN HİKAYELERİ</text>
+</svg>
